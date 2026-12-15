@@ -1,0 +1,77 @@
+/* Look: a hostel corridor. Pale green wall, dark painted band, blue room plates. */
+:root {
+  --wall: #e8eee5; --band: #1f4a3d; --ink: #17231f; --muted: #54635c; --line: #cdd8cb;
+  --blue: #17408b; --red: #b3261e; --amber: #8a5300; --green: #1c6b3c;
+  --sign: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font: 1rem/1.5 Barlow, system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--wall);
+}
+* { box-sizing: border-box; margin: 0; }
+ul { list-style: none; padding: 0; }
+h1, h2 { font-family: var(--sign); line-height: 1.15; }
+h1 { font-size: 2.1rem; padding-bottom: 0.75rem; }
+h2 { font-size: 1.6rem; margin-bottom: 0.75rem; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { min-height: 2.75rem; padding: 0.5rem 1rem; border: 0; border-radius: 6px; background: none; font-weight: 600; white-space: nowrap; cursor: pointer; }
+:focus-visible { outline: 3px solid #e2a100; outline-offset: 2px; }
+
+/* Page layout: the side padding keeps the content at most 1136px wide */
+.header, main { padding: 0 max(1rem, (100% - 1136px) / 2); }
+.header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; padding-top: 1.25rem; background: var(--band); color: #fff; }
+nav button { border-radius: 6px 6px 0 0; }
+nav [aria-current='true'] { background: var(--wall); color: var(--ink); }
+.columns { display: grid; gap: 2rem; align-items: start; }
+.panel { background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+
+/* Each status has one colour, used by the counters and the cards */
+[data-status='Open'] { --tone: var(--blue); }
+[data-status='In Progress'] { --tone: var(--amber); }
+[data-status='Resolved'] { --tone: var(--green); }
+.counters { display: flex; gap: clamp(1.5rem, 7vw, 4.5rem); padding: 1.75rem 0; font-weight: 500; }
+.counters strong { display: block; font: 700 clamp(2.75rem, 9vw, 4rem)/1 var(--sign); color: var(--tone); }
+
+/* Form and filters */
+.form { display: grid; gap: 1.1rem; padding: 1.25rem; }
+.field { display: grid; gap: 0.3rem; font-weight: 600; }
+.field > :is(input, select, textarea) { width: 100%; min-height: 2.75rem; padding: 0.55rem 0.7rem; font-weight: 400; background: #fff; border: 1px solid #8a9a91; border-radius: 6px; }
+.field > select { appearance: none; background: #fff url('./arrow.svg') no-repeat right 0.75rem center; }
+.field:has(.error) > :is(input, select, textarea) { border: 2px solid var(--red); }
+.error { color: var(--red); font-weight: 400; }
+.saved { color: var(--green); font-weight: 600; }
+.saved:empty { display: none; }
+.primary { background: var(--blue); color: #fff; }
+.undo { text-decoration: underline; }
+.filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; max-width: 40rem; margin-bottom: 1.5rem; }
+
+.filters .field { text-transform: capitalize; }
+
+/* Complaint card */
+.empty { padding: 2rem 1.25rem; color: var(--muted); }
+.card { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem 1rem; padding: 1.1rem; }
+.card + .card { border-top: 1px solid var(--line); }
+.plate { align-self: start; min-width: 4.75rem; padding: 0.4rem 0.5rem; text-align: center; font: 700 1.6rem/1 var(--sign); color: #fff; background: var(--blue); border-radius: 6px; outline: 1px solid #fff; outline-offset: -4px; }
+.plate small { display: block; font: 500 0.75rem/1.4 Barlow, sans-serif; }
+.card[data-status='Resolved'] .plate { background: #64746c; }
+.meta, .tags { color: var(--muted); font-size: 0.925rem; }
+.meta strong { color: var(--ink); font-size: 1rem; margin-right: 0.4rem; }
+.meta span { white-space: nowrap; }
+.description { overflow-wrap: anywhere; }
+.tags { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.4rem; font-weight: 600; }
+.status { color: var(--tone); }
+.status::before { content: '● '; }
+.High { color: var(--red); }
+.actions { grid-column: 2; display: flex; align-items: center; }
+
+/* Tips */
+.tips { margin: 2rem 0; }
+.tips ul { list-style: disc; padding-left: 1.25rem; }
+
+/* Tablet and desktop */
+@media (min-width: 640px) {
+  .card { grid-template-columns: auto 1fr auto; }
+  .actions { grid-column: 3; }
+}
+@media (min-width: 900px) {
+  .columns { grid-template-columns: 22rem 1fr; }
+}
