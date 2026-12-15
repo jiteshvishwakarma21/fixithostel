@@ -1,5 +1,7 @@
 # Case Study No. 60 – FIXITHOSTEL – MINI PROJECT: HOSTEL MAINTENANCE COMPLAINT TRACKER
 
+**Live app:** https://jiteshvishwakarma21.github.io/fixithostel/
+
 FixItHostel replaces paper complaint slips. Residents raise a complaint from a form, and the maintenance team moves it from Open to In Progress to Resolved.
 
 ## Screenshots
@@ -27,7 +29,7 @@ FixItHostel replaces paper complaint slips. Residents raise a complaint from a f
 
 ## Outcome
 
-A working complaint tracker that meets the mini-project requirements and runs locally:
+A working complaint tracker that meets the mini-project requirements. It is deployed on GitHub Pages and also runs locally:
 
 ```bash
 npm install
