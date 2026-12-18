@@ -19,6 +19,57 @@ FixItHostel replaces paper complaint slips. Residents raise a complaint from a f
 
 <img src="docs/screenshots/mobile-resident.png" width="270" alt="Resident view on mobile"> <img src="docs/screenshots/mobile-maintenance.png" width="270" alt="Maintenance view on mobile">
 
+## Requirements
+
+| Requirement from the case study | How it is met |
+|---|---|
+| Complaint has id, room number, category, description, priority, status and creation time | Saved as one object in `App.jsx` |
+| Categories: Electrical, Plumbing, Carpentry, Internet, Cleaning | `CATEGORIES` in `complaints.js` |
+| Priority: Low, Medium, High | `PRIORITIES` in `complaints.js` |
+| Status: Open → In Progress → Resolved | Start work, Mark resolved and Undo buttons |
+| Residents add complaints through a validated controlled form | `ComplaintForm.jsx` with `validate()` |
+| Maintenance view changes status and filters by category, status and priority | `MaintenanceView.jsx` |
+| Complaints persist in localStorage | `useState` + `useEffect` in `App.jsx` |
+| Tips section loads three tips from a local JSON file with `fetch()` | `Tips.jsx` reads `public/tips.json` |
+| Counters for Open, In Progress and Resolved | `Counters.jsx` |
+| List sorted by priority, then by time | `sortComplaints()` in `complaints.js` |
+| Responsive from 360 px to 1440 px | Media queries in `index.css` |
+| At least 6 reusable functional components | 8 components plus `App` |
+| Deployed on Netlify, Vercel or GitHub Pages | GitHub Pages |
+
+**To run it:** Node.js 20 or newer and npm.
+
+## Folder structure
+
+```
+fixithostel/
+├── .github/workflows/deploy.yml   GitHub Pages deployment
+├── docs/screenshots/              README screenshots
+├── public/
+│   ├── icon.svg                   site icon
+│   └── tips.json                  the three tips
+├── src/
+│   ├── components/
+│   │   ├── ComplaintCard.jsx
+│   │   ├── ComplaintForm.jsx
+│   │   ├── ComplaintList.jsx
+│   │   ├── Counters.jsx
+│   │   ├── Field.jsx
+│   │   ├── Header.jsx
+│   │   ├── MaintenanceView.jsx
+│   │   └── Tips.jsx
+│   ├── App.jsx                    main state and layout
+│   ├── complaints.js              lists, validation and sorting
+│   ├── complaints.test.js         unit tests
+│   ├── index.css                  all styles
+│   ├── arrow.svg                  dropdown arrow
+│   └── main.jsx                   entry point
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
 ## Tech info
 
 - React (functional components, props, `useState`, `useEffect`, controlled form, lists), built with Vite
